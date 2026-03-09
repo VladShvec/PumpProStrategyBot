@@ -1,0 +1,14 @@
+services:
+  bot:
+    image: golang:1.25-alpine
+    working_dir: /src
+    volumes:
+      - ./:/src
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    command: sh -lc "apk add --no-cache git && go run ./cmd/bot"
